@@ -1,4 +1,4 @@
-import { browser, expect, $ } from "@wdio/globals";
+import { browser, expect, $$ } from "@wdio/globals";
 import { describe, it, before } from "mocha";
 import { obsidianPage } from "wdio-obsidian-service";
 import { promises as fs } from "node:fs";
@@ -122,10 +122,10 @@ describe("Settings inventory snapshot (1.1)", function () {
 		const actual: Record<string, SettingRecord[]> = {};
 		for (const tab of TABS) {
 			await switchTab(tab);
-			await $(".sandbox-settings-content .setting-item").waitForExist({
-				timeout: 5000,
-				timeoutMsg: `no settings rendered for the ${tab} tab`,
-			});
+			await browser.waitUntil(
+				async () => (await $$(".sandbox-settings-content .setting-item").length) > 0,
+				{ timeout: 5000, timeoutMsg: `no settings rendered for the ${tab} tab` },
+			);
 			actual[tab] = await extractActiveTab();
 		}
 
