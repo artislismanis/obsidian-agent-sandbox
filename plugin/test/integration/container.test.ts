@@ -100,7 +100,11 @@ describe.skipIf(SKIP_NO_IMAGE)("Container", () => {
 
 	// ── workspace tier (Tier 1) ──
 	it("workspace tier files are visible", () => {
-		expect(containerExec("test -f /workspace/CLAUDE.md && echo ok")).toBe("ok");
+		expect(
+			containerExec(
+				"test -f /workspace/CLAUDE.md && test -f /workspace/AGENTS.md && echo ok",
+			),
+		).toBe("ok");
 		expect(containerExec("test -f /workspace/.mcp.json && echo ok")).toBe("ok");
 		expect(containerExec("test -f /workspace/.claude/settings.json && echo ok")).toBe("ok");
 	});

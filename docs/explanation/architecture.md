@@ -1,6 +1,6 @@
 # Architecture
 
-This document explains **why** the repository splits into `container/` (infra) and `workspace/` (Claude's domain), and the extensibility tier model that falls out of that split. It is the host-facing rationale. Claude running inside the sandbox does not see this file. All rules Claude needs to follow live in `workspace/CLAUDE.md`.
+This document explains **why** the repository splits into `container/` (infra) and `workspace/` (Claude's domain), and the extensibility tier model that falls out of that split. It is the host-facing rationale. Claude running inside the sandbox does not see this file. All rules Claude needs to follow live in `workspace/AGENTS.md`.
 
 ## Core insight
 
@@ -10,14 +10,14 @@ So the repo is structured to make that distinction mechanical, not conventional:
 
 - `container/` is infra. It builds the image. It is not mounted into Claude's visible filesystem, with two read-only exceptions bind-mounted at `/etc/oas/`, outside `/workspace/`, so Claude cannot modify them: `firewall-baseline.txt` (the project-curated allowlist; the mount overrides the image-baked copy so baseline updates take effect without a rebuild) and `firewall-extras.txt` (host-managed additions). A third allowlist source, the `OAS_ALLOWED_DOMAINS` env var, carries plugin-supplied entries at container start. The three sources are additive, with no override semantics; `init-firewall.sh --list-sources` reports each entry's origin as `[baseline]`, `[plugin]`, or `[file]` (extras).
 - `workspace/` is Claude's domain. It is mounted rw at `/workspace/`. Claude edits files. Changes appear as unstaged modifications on the host. The human reviews and commits via normal git on a feature branch.
-- `plugin/` is the Obsidian plugin. It's how you invoke the sandbox from inside Obsidian. Changes here are unrelated to sandbox state. Plugin-internal architecture and conventions live in [`plugin/CLAUDE.md`](../../plugin/CLAUDE.md).
+- `plugin/` is the Obsidian plugin. It's how you invoke the sandbox from inside Obsidian. Changes here are unrelated to sandbox state. Plugin-internal architecture and conventions live in [`plugin/AGENTS.md`](../../plugin/AGENTS.md).
 
 ## The three tiers
 
 Capabilities, settings, and agents live in one of three tiers. Choose the tier based on who benefits and how the change should propagate.
 
 **Tier 1, repo-managed (`workspace/`)**
-Shared capabilities. Lives in git. Changes flow via PR like any other code. Examples: project skills you want every user of the sandbox to inherit, MCP server declarations, permission defaults, vault-specific methodology (CLAUDE.md conventions).
+Shared capabilities. Lives in git. Changes flow via PR like any other code. Examples: project skills you want every user of the sandbox to inherit, MCP server declarations, permission defaults, vault-specific methodology (AGENTS.md conventions).
 
 **Tier 2, user-persistent (named volumes mounted under `/home/claude/`)**
 Personal session state that survives container rebuilds but is not committed. Three named volumes back this tier:
@@ -45,7 +45,7 @@ Per-machine tweaks that override Tier 1 without polluting the shared config. Git
 | Personal-only skill draft | 2 | `/home/claude/.claude/skills/<name>/` |
 | API key override (per-machine) | 3 | `workspace/.claude/settings.local.json` |
 | Private MCP server URL (per-machine) | 3 | `workspace/.claude/settings.local.json` |
-| Obsidian-vault methodology / conventions | 1 | `workspace/CLAUDE.md` or vault's own `CLAUDE.md` |
+| Obsidian-vault methodology / conventions | 1 | `workspace/AGENTS.md` or vault's own `CLAUDE.md` |
 
 ## Obsidian-specific clarifications
 

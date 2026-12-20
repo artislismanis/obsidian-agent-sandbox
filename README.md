@@ -109,7 +109,7 @@ npm run test:integration   # requires Docker + a built oas-sandbox:latest
 npm run test:e2e:headless  # requires xvfb on Linux, otherwise test:e2e
 ```
 
-The pre-commit hook runs `lint-staged` on staged files. CI runs `check` on every PR touching `plugin/`. See `docs/testing.md` for the three test layers and `plugin/CLAUDE.md` for module-level architecture notes.
+The pre-commit hook runs `lint-staged` on staged files. CI runs `check` on every PR touching `plugin/`. See `docs/testing.md` for the three test layers and `plugin/AGENTS.md` for module-level architecture notes.
 
 ### Trust model
 

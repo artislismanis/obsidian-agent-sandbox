@@ -3,7 +3,7 @@
 ```
 obsidian-agent-sandbox/
 ├── plugin/            Obsidian plugin source (TypeScript, xterm.js, esbuild)
-│   ├── src/                     see `ls plugin/src/*.ts`; selected highlights below (see plugin/CLAUDE.md for the full map)
+│   ├── src/                     see `ls plugin/src/*.ts`; selected highlights below (see plugin/AGENTS.md for the full map)
 │   │   ├── main.ts              Plugin entry; commands; MCP wiring; UI routing
 │   │   ├── settings.ts          Settings interface + tabbed UI + tier derivation
 │   │   ├── docker.ts            DockerManager: WSL/local compose commands + firewall
@@ -41,7 +41,7 @@ obsidian-agent-sandbox/
 │       └── verify.sh            Also baked into image at /usr/local/bin/verify.sh
 │
 ├── workspace/         Claude's domain, mounted rw at /workspace/ inside the container
-│   ├── CLAUDE.md                Rules the agent follows inside the sandbox
+│   ├── AGENTS.md                Rules the agent follows inside the sandbox
 │   ├── .claude/
 │   │   ├── settings.json        Claude Code project settings (permission mode, hooks)
 │   │   ├── skills/              Project skills (6 shipped)
