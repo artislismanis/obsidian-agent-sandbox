@@ -35,7 +35,7 @@ jobs:
       - name: Set up Node
         uses: actions/setup-node@v7
         with:
-          node-version: "24"
+          node-version: "26"
           cache: npm
           cache-dependency-path: plugin/package-lock.json
 
@@ -48,7 +48,7 @@ jobs:
       # Fine-grained per-Obsidian-version invalidation isn't worth the
       # complexity; a stale cache just means one extra download.
       - name: Cache Obsidian + chromedriver downloads
-        # SHA-pinned to v5.0.5; runs on Node 24, matching setup-node above.
+        # SHA-pinned to v5.0.5; runs on Node 24.
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
         with:
           path: plugin/.obsidian-cache

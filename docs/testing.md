@@ -22,7 +22,7 @@ Exit code `0` means the suite passed. Any non-zero code = one or more failures. 
 
 ### All layers
 
-- **Node.js 24+** and **npm 10+**
+- **Node.js 26+** and **npm 10+**
 - From `plugin/`: `npm install` (installs vitest, wdio, esbuild, eslint, prettier)
 
 ### Integration tests (Layer 2)
