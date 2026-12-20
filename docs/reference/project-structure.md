@@ -43,7 +43,7 @@ obsidian-agent-sandbox/
 ├── workspace/         Claude's domain, mounted rw at /workspace/ inside the container
 │   ├── AGENTS.md                Rules the agent follows inside the sandbox
 │   ├── .claude/
-│   │   ├── settings.json        Claude Code project settings (permission mode, hooks)
+│   │   ├── settings.json        Claude Code project settings (model, env, hooks)
 │   │   ├── skills/              Project skills (6 shipped)
 │   │   ├── hooks/               Lifecycle hook scripts (notify-status.sh)
 │   │   ├── prompts/             "Analyse in Sandbox" template library
