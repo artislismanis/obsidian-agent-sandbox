@@ -14,7 +14,7 @@ export default defineConfig({
 			provider: "v8",
 			reporter: ["text", "html", "json-summary"],
 			// Exclude Obsidian-API-bound modules that are exercised by e2e
-			// rather than unit tests (see plugin/CLAUDE.md "Testing"; these
+			// rather than unit tests (see plugin/AGENTS.md "Testing"; these
 			// would require mocking Plugin/ItemView/WorkspaceLeaf).
 			exclude: [
 				"src/__tests__/**",

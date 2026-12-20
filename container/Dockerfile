@@ -2,7 +2,7 @@
 # Dependabot's docker ecosystem can parse and refresh them; an
 # ARG-interpolated FROM tag is a dependabot-core blind spot (why uv silently
 # drifted 0.7 -> 0.11 while ubuntu got regular digest PRs).
-# Manual refresh: see container/CLAUDE.md "Pinned binary downloads".
+# Manual refresh: see container/AGENTS.md "Pinned binary downloads".
 FROM ghcr.io/astral-sh/uv:0.14@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f AS uv
 FROM ubuntu:24.04@sha256:4fbb8e6a8395de5a7550b33509421a2bafbc0aab6c06ba2cef9ebffbc7092d90
 
@@ -13,14 +13,14 @@ ARG NODE_MAJOR=26
 ARG TTYD_VERSION=1.7.7
 ARG NVM_VERSION=0.40.5
 # SHA256 of https://raw.githubusercontent.com/nvm-sh/nvm/v${NVM_VERSION}/install.sh
-# Recompute when bumping NVM_VERSION; see container/CLAUDE.md "Pinned binary downloads".
+# Recompute when bumping NVM_VERSION; see container/AGENTS.md "Pinned binary downloads".
 ARG NVM_INSTALL_SHA256=582070e4c44452c1d8d68e16fc786c2216ecba6bc6bf18dc280a03fdba6ed1a9
 ARG ATUIN_VERSION=18.17.0
 ARG BASH_PREEXEC_VERSION=0.6.0
 ARG MEMORY_SERVER_VERSION=2026.7.4
 
 # ── Binary download SHA256 pins ───────────────────────────────
-# Bump a *_VERSION ARG? Recompute its SHA; see container/CLAUDE.md "Pinned binary downloads".
+# Bump a *_VERSION ARG? Recompute its SHA; see container/AGENTS.md "Pinned binary downloads".
 ARG TTYD_SHA256_AMD64=8a217c968aba172e0dbf3f34447218dc015bc4d5e59bf51db2f2cd12b7be4f55
 ARG TTYD_SHA256_ARM64=b38acadd89d1d396a0f5649aa52c539edbad07f4bc7348b27b4f4b7219dd4165
 ARG BASH_PREEXEC_SHA256=998f4d5e9dd82e254463228cc6caa4d40125ae79b31d5a16a2a2f49357f0c160

@@ -94,4 +94,4 @@ Changes here live in git (under `workspace/`), so they ship with the repo. Perso
 - **Tier 2, `/home/claude/.claude/`** (named volume): personal config that survives container rebuilds; NOT in git.
 - **Tier 3, `.claude/settings.local.json`** (gitignored): per-machine overrides of Tier 1 without polluting shared config.
 
-Put new things in the right tier. See `workspace/CLAUDE.md` for the full rationale.
+Put new things in the right tier. See [Architecture](../explanation/architecture.md) for the full rationale.
