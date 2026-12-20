@@ -7,7 +7,7 @@ FROM ghcr.io/astral-sh/uv:0.14@sha256:63f073253f2826c7776cfd6072c08003422c4ada0e
 FROM ubuntu:24.04@sha256:4fbb8e6a8395de5a7550b33509421a2bafbc0aab6c06ba2cef9ebffbc7092d90
 
 # ── Version ARGs ─────────────────────────────────────────────
-ARG CLAUDE_CODE_VERSION=2.1.207
+ARG CLAUDE_CODE_VERSION=2.1.353
 ARG PYTHON_VERSION=3.14
 ARG NODE_MAJOR=26
 ARG TTYD_VERSION=1.7.7
@@ -28,8 +28,8 @@ ARG ATUIN_SHA256_AMD64=7f9f8b5b71abfaa5cf6be051e2f82e1d4bab529e56f59e16126a684e4
 ARG ATUIN_SHA256_ARM64=e8074dbb2df1b14a7f7456a5a2c4ffe7887c020243f230e37fe56bbaeef00e63
 # SHA256s come from https://downloads.claude.ai/claude-code-releases/${CLAUDE_CODE_VERSION}/manifest.json
 # (platforms.linux-x64.checksum / platforms.linux-arm64.checksum).
-ARG CLAUDE_CODE_SHA256_AMD64=85e7e988a392d859f90802ca21fb26e89d3c9ab527f5ed0b08df3955e34d5c83
-ARG CLAUDE_CODE_SHA256_ARM64=8bc14a284065383460f37981d724b8f7aa7ca93c9849d2fe367e08f03383f454
+ARG CLAUDE_CODE_SHA256_AMD64=6c8bbf41f69362e84ab62bfc261cd6d191de8c8c004fe4c4a93774e4c08df399
+ARG CLAUDE_CODE_SHA256_ARM64=c0a351036fc325af165946ea617f801764388bfa24adf211f778fcbcefb5b75c
 
 # ── User ARGs ────────────────────────────────────────────────
 # The claude user's uid/gid. Defaults to 1000 because that's the

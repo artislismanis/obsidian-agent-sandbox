@@ -6,7 +6,7 @@ This is Claude's configurable workspace inside the Agent Sandbox container. Ever
 
 | Path | Purpose |
 |------|---------|
-| `.claude/settings.json` | Claude Code project settings (permission mode, env, experiments, hooks) |
+| `.claude/settings.json` | Claude Code project settings (model, env, experiments, hooks) |
 | `.claude/settings.local.json` | Per-machine overrides (gitignored) |
 | `.claude/skills/` | Project skills shipped with the workspace (see `ls .claude/skills/` for the current set), including `prose-style` (see below). |
 | `.claude/agents/` | Sub-agents directory, *not present by default*; create this folder + files in it if you want repo-managed sub-agents. |
