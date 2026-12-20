@@ -30,6 +30,15 @@ jobs:
         working-directory: plugin
     steps:
       - uses: actions/checkout@v7
+        with:
+          # Full history so origin/main exists for the check below.
+          fetch-depth: 0
+
+      # Runs before anything from the tagged commit executes (the install runs
+      # dependency install scripts). A tag off main publishes nothing.
+      - name: Verify tagged commit is on main
+        working-directory: .
+        run: bash .github/scripts/check-tag-on-main.sh "$GITHUB_REF_NAME" "$GITHUB_SHA"
 
       - name: Set up Node
         uses: actions/setup-node@v7

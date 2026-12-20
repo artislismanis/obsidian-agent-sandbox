@@ -74,34 +74,40 @@ We don't ship a separate `CHANGELOG.md`. GitHub Release auto-generates notes fro
 
 ### 3. Bump the version
 
+Branch from an up-to-date `main`, then bump with no tag:
+
 ```bash
+git switch -c release-0.2.0
 cd plugin
-npm version 0.2.0    # replace with your target version
+npm version 0.2.0 --no-git-tag-version    # replace with your target version
+cd ..
+git add -A && git commit -m "Release 0.2.0"
+git push -u origin release-0.2.0
 ```
 
-This runs several things in order:
+`npm version` makes no commit and no tag. It runs `node version-bump.mjs` via the `"version"` script, which:
 
-1. Updates `package.json` version to `0.2.0`.
-2. Invokes `node version-bump.mjs` via the `"version"` script.
-    - Rewrites `manifest.json` `version` → `0.2.0`.
-    - Appends `"0.2.0": "<minAppVersion>"` to `versions.json`.
-    - Mirrors both files byte-for-byte to the repo root (`../manifest.json`, `../versions.json`). Obsidian's community store reads them from the default-branch root, not the GitHub Release; `plugin/` stays the source of truth. A release-consistency unit test fails CI if the root copies drift.
-    - Stages all four files.
-3. Creates a commit containing `package.json`, `plugin/manifest.json`, `plugin/versions.json`, and the root `manifest.json` + `versions.json`.
-4. Creates tag `0.2.0` (no `v` prefix: `.npmrc` sets `tag-version-prefix=""`).
+- Rewrites `manifest.json` `version` → `0.2.0`.
+- Appends `"0.2.0": "<minAppVersion>"` to `versions.json`.
+- Mirrors both files byte-for-byte to the repo root (`../manifest.json`, `../versions.json`). Obsidian's community store reads them from the default-branch root, not the GitHub Release; `plugin/` stays the source of truth. A release-consistency unit test fails CI if the root copies drift.
 
-If `npm version` fails partway, see "Recovering from a botched release" below.
+Six files change: `plugin/package.json`, `plugin/package-lock.json`, `plugin/manifest.json`, `plugin/versions.json`, and the root `manifest.json` and `versions.json`. Commit all six. Open a pull request and merge it once `check` is green. `main` takes no direct push.
 
-### 4. Push commit + tag
+### 4. Tag the merge commit and push the tag
 
 ```bash
-git push
-git push --tags
+git switch main && git pull
+git log --oneline -3    # find the merge commit of the release pull request
+git tag 0.2.0 <merge-commit-sha>    # no `v` prefix: `.npmrc` sets `tag-version-prefix=""`
+git push origin 0.2.0
 ```
+
+Tag the merge commit by its id, so later work on `main` stays out of the release. Push the one tag by name.
 
 The tag push triggers `.github/workflows/release.yml`:
 
-- Checks out at the tag.
+- Checks out the full history at the tag.
+- Refuses the release if the tagged commit is not on `main`.
 - Verifies `GITHUB_REF_NAME` matches `manifest.json.version` (refuses if out of sync).
 - `npm ci && npm run build`.
 - Creates a GitHub Release named `0.2.0` with `dist/main.js`, `dist/manifest.json`, `dist/styles.css` attached. Marked "Stable" by default. Set `RELEASE_PRERELEASE=true` (repo variable) to mark as pre-release; see step 5.
@@ -129,36 +135,27 @@ If the release was incorrectly marked pre-release (variable set to `true`):
 
 If critical bug found immediately:
 
-1. Fix on `main`.
-2. Bump to `0.2.1` and cut a patch release.
+1. Fix it through a pull request into `main`.
+2. Bump to `0.2.1` the same way and cut a patch release.
 3. Users on BRAT auto-update on next Obsidian start.
 
 ## Recovering from a botched release
 
-### `npm version` committed but tag rejected by remote
+### Bump pull request is wrong
 
-```bash
-# Check state
-git log --oneline -3
-git tag --list | head
+`npm version --no-git-tag-version` makes no tag, so nothing is pushed until step 4. Fix the branch and push again. If the pull request is already merged, fix forward with a new pull request.
 
-# If the local commit is unpushed, delete the tag locally and try again
-git tag -d 0.2.0
-git reset --hard HEAD~1   # discards the commit version-bump produced
-```
-
-Fix the underlying issue, then re-run step 3.
-
-### Tag pushed but CI failed
+### Wrong tag pushed, or CI failed
 
 - If the failure is in CI only (e.g. tests flaked), re-run the workflow from the Actions tab.
-- If the failure is because of a bad commit, delete the remote tag, fix, re-tag:
+- If the failure is because of a bad commit, delete the remote tag, fix through a pull request, then tag the new merge commit:
     ```bash
     git push --delete origin 0.2.0
     git tag -d 0.2.0
-    # fix stuff, commit
-    cd plugin && npm version 0.2.0
-    git push && git push --tags
+    # fix on a branch, merge its pull request into main, then:
+    git switch main && git pull
+    git tag 0.2.0 <merge-commit-sha>
+    git push origin 0.2.0
     ```
 
 ### Wrong files attached
@@ -169,8 +166,8 @@ Delete the Release + tag from GitHub UI, then re-cut using the recovery steps ab
 
 The first published release is `0.1.0`. `manifest.json`, `package.json`, and
 `versions.json` are already pinned to `0.1.0` (with `minAppVersion` / floor
-`1.11.4`), so there is **no `npm version` bump for this cut** — you tag the
-commit on `main` directly. Every subsequent release uses the normal `npm version`
+`1.11.4`), so there is **no version bump for this cut** — you tag the
+commit on `main` directly. Every subsequent release uses the bump-and-tag
 procedure above, incrementing from `0.1.0`.
 
 Checklist:

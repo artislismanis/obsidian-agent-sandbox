@@ -911,8 +911,8 @@ These require specific host hardware/OS. Run on each supported platform before r
 
 ### 11.2 Release workflow produces signed assets
 
-- **Setup:** Cut release per `docs/how-to/release.md` (`npm version 0.X.Y && git push --tags`).
-- **Expected:** Release workflow runs; tag-vs-manifest check passes; pre-release GitHub Release contains `main.js`, `manifest.json`, `styles.css`. Working tree clean after `npm version`.
+- **Setup:** Cut release per `docs/how-to/release.md` (bump with `npm version 0.X.Y --no-git-tag-version`, merge the pull request, tag the merge commit, push that tag).
+- **Expected:** Release workflow runs; tag-vs-manifest check passes; pre-release GitHub Release contains `main.js`, `manifest.json`, `styles.css`. `npm version` leaves the six changed files uncommitted and makes no tag. A tag on a commit outside `main` publishes nothing.
 - **Notes:** P0.
 
 ### 11.3 BRAT install from Release

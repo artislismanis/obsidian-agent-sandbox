@@ -90,11 +90,12 @@ Tagged releases are automated via GitHub Actions. Full maintainer procedure in [
 
 ```bash
 cd plugin
-npm version 0.2.0       # bumps package.json + manifest.json + versions.json, auto-tags 0.2.0
-git push && git push --tags
+npm version 0.2.0 --no-git-tag-version   # edits the version files, makes no commit or tag
+# commit them on a branch and merge the pull request, then tag the merge commit on main:
+git tag 0.2.0 <merge-commit-sha> && git push origin 0.2.0
 ```
 
-The `release.yml` workflow fires on the tag, builds, and uploads `main.js` / `manifest.json` / `styles.css` to a GitHub Release (stable by default; set the `RELEASE_PRERELEASE=true` repo variable to mark as pre-release). BRAT users pick up updates on Obsidian start.
+The `release.yml` workflow fires on the tag, refuses a commit that is not on `main`, builds, and uploads `main.js` / `manifest.json` / `styles.css` to a GitHub Release (stable by default; set the `RELEASE_PRERELEASE=true` repo variable to mark as pre-release). BRAT users pick up updates on Obsidian start.
 
 ## Development
 
