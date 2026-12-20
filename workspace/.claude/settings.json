@@ -1,10 +1,7 @@
 {
-	"model": "opusplan",
+	"model": "opus",
 	"advisorModel": "opus",
 	"effortLevel": "high",
-	"permissions": {
-		"defaultMode": "bypassPermissions"
-	},
 	"prefersReducedMotion": true,
 	"env": {
 		"CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"

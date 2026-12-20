@@ -4,7 +4,7 @@ This document explains **why** the repository splits into `container/` (infra) a
 
 ## Core insight
 
-The container is the security boundary. Inside it, Claude runs with `bypassPermissions` and does whatever it wants on the filesystem and network (minus the firewall allowlist). The useful restriction is not *what* Claude can do inside the container. It is *where* changes live and how they flow back.
+The container is the security boundary. Inside it, Claude runs in the mode set by your own settings, auto mode by default, and can change anything on the filesystem and reach any host on the firewall allowlist. The useful restriction is not *what* Claude can do inside the container. It is *where* changes live and how they flow back.
 
 So the repo is structured to make that distinction mechanical, not conventional:
 
@@ -37,7 +37,7 @@ Per-machine tweaks that override Tier 1 without polluting the shared config. Git
 
 | Thing | Tier | Path |
 |-------|------|------|
-| Default permission mode (e.g. `bypassPermissions`) | 1 | `workspace/.claude/settings.json` |
+| Default permission mode | 2 | `/home/claude/.claude/settings.json` (named volume `oas-claude-config`) |
 | MCP server declaration | 1 | `workspace/.mcp.json` |
 | Claude Code authentication | 2 | `/home/claude/.claude/` (named volume `oas-claude-config`) |
 | `gh` / `git` / `npm` auth state | 2 | `/home/claude/.config/` (named volume `oas-user-config`) |
