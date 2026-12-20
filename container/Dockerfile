@@ -9,7 +9,7 @@ FROM ubuntu:24.04@sha256:4fbb8e6a8395de5a7550b33509421a2bafbc0aab6c06ba2cef9ebff
 # ── Version ARGs ─────────────────────────────────────────────
 ARG CLAUDE_CODE_VERSION=2.1.207
 ARG PYTHON_VERSION=3.14
-ARG NODE_MAJOR=24
+ARG NODE_MAJOR=26
 ARG TTYD_VERSION=1.7.7
 ARG NVM_VERSION=0.40.5
 # SHA256 of https://raw.githubusercontent.com/nvm-sh/nvm/v${NVM_VERSION}/install.sh
@@ -53,7 +53,7 @@ ARG DEBIAN_FRONTEND=noninteractive
 # sudo + gosu for the narrow apt-get sudoers entry and priv-drop in entrypoint
 RUN apt-get update && apt-get install -y --no-install-recommends \
     curl git jq ca-certificates locales \
-    ripgrep fd-find nano less tmux \
+    ripgrep fd-find nano less tmux libatomic1 \
     iptables ipset iproute2 dnsutils aggregate sudo gosu \
     && ln -sf /usr/bin/fdfind /usr/bin/fd \
     && sed -i '/en_US.UTF-8/s/^# //' /etc/locale.gen && locale-gen \

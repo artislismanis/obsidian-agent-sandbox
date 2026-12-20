@@ -108,11 +108,11 @@ echo "=== Agent Sandbox: Environment Verification ==="
 
 echo ""
 echo "── Tool versions ──────────────────────────────────"
-# Floors track Dockerfile-pinned versions: Node 24 (LTS), Python 3.14.
+# Floors track Dockerfile-pinned versions: Node 26 (LTS), Python 3.14.
 # A drift below the floor breaks Claude Code (Node 22-only APIs), uv
 # (Py 3.12+ syntax), and certain MCP SDK features. Bump alongside the
 # Dockerfile when raising the floor.
-tool_version "Node"    "node"    "--version" "24"
+tool_version "Node"    "node"    "--version" "26"
 tool_version "npm"     "npm"
 tool_version "git"     "git"
 tool_version "ttyd"    "ttyd"
