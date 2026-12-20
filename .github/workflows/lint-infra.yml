@@ -13,6 +13,7 @@ on:
       - "workspace/.claude/hooks/**"
       - "workspace/.claude/scripts/**"
       - ".github/workflows/**"
+      - ".github/scripts/**"
   push:
     branches: [main]
     paths:
@@ -20,6 +21,7 @@ on:
       - "workspace/.claude/hooks/**"
       - "workspace/.claude/scripts/**"
       - ".github/workflows/**"
+      - ".github/scripts/**"
   workflow_dispatch: {}
 
 # Top-level least-privilege fail-safe; any future job without an explicit
@@ -51,9 +53,9 @@ jobs:
           # new subdirs (e.g. skill-creator output) would otherwise skip
           # static analysis silently. Same for container/.
           {
-            find container/scripts container/configs workspace/.claude \
+            find container/scripts container/configs workspace/.claude .github/scripts \
               -type f \( -name '*.sh' -o -name '*.bash' \) -print
-            find container/scripts container/configs workspace/.claude \
+            find container/scripts container/configs workspace/.claude .github/scripts \
               -type f ! -name '*.sh' ! -name '*.bash' \
               -exec sh -c 'head -1 "$1" | grep -qE "^#!.*\b(sh|bash)\b" && echo "$1"' _ {} \;
           } | sort -u | tee /tmp/shell-files
