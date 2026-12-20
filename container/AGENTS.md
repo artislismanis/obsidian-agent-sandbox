@@ -6,7 +6,7 @@ This folder contains the Docker image definition and supporting scripts for the 
 
 | File | Purpose |
 |------|---------|
-| `Dockerfile` | Container image definition (Ubuntu 24.04, Node 26, Python 3.14, Claude Code, ttyd, firewall tools) |
+| `Dockerfile` | Container image definition. Each version is pinned near the top |
 | `docker-compose.yml` | Service, mounts, resource limits, OAS naming |
 | `.env.example` | Environment template (copy to `.env` for standalone CLI use) |
 | `.dockerignore` | Excludes from the build context |
@@ -51,10 +51,10 @@ Allowed categories: Anthropic (api.anthropic.com, sentry.io, downloads.claude.ai
 
 Several defaults repeat across files because compose's `${VAR:-default}` idiom cannot be centralised. Change every site together:
 
-- ttyd port `7681`: `docker-compose.yml` (ports + `OAS_TTYD_PORT`), `Dockerfile` (healthcheck), `scripts/entrypoint.sh` (ttyd launch), `scripts/verify.sh`
-- MCP port `28080`: `docker-compose.yml` (`OAS_MCP_PORT`), plugin settings default, `workspace/.claude/scripts/obsidian-mcp-proxy.js`, `scripts/init-firewall.sh`
-- Write dir `agent-workspace`: `docker-compose.yml` (mount + `OAS_VAULT_WRITE_DIR`), `scripts/entrypoint.sh`, `scripts/verify.sh`
-- Memory file `memory.json`: `docker-compose.yml` (`OAS_MEMORY_FILE_NAME` + `MEMORY_FILE_PATH`), `scripts/entrypoint.sh`, `.env.example`
+- ttyd port `7681`: `plugin/src/settings.ts`, `docker-compose.yml` (ports + `OAS_TTYD_PORT`), `Dockerfile` (healthcheck), `scripts/entrypoint.sh` (ttyd launch), `scripts/verify.sh`
+- MCP port `28080`: `docker-compose.yml` (`OAS_MCP_PORT`), `plugin/src/settings.ts`, `workspace/.claude/scripts/obsidian-mcp-proxy.js`, `scripts/init-firewall.sh`
+- Write dir `agent-workspace`: `plugin/src/settings.ts`, `docker-compose.yml` (mount + `OAS_VAULT_WRITE_DIR`), `scripts/entrypoint.sh`, `scripts/verify.sh`
+- Memory file `memory.json`: `plugin/src/settings.ts`, `docker-compose.yml` (`OAS_MEMORY_FILE_NAME` + `MEMORY_FILE_PATH`), `scripts/entrypoint.sh`, `.env.example`
 
 ## Sudo model
 
@@ -83,27 +83,20 @@ curl -fsSL "https://downloads.claude.ai/claude-code-releases/${CLAUDE_CODE_VERSI
   | jq -r '.platforms | {amd64: ."linux-x64".checksum, arm64: ."linux-arm64".checksum}'
 ```
 
-The base images (`ubuntu:24.04`, `ghcr.io/astral-sh/uv:0.11`) are pinned by
-tag + digest at the top of the Dockerfile. Both use a **literal** tag (no
-`ARG` interpolation): Dependabot's docker ecosystem cannot resolve an
-ARG-interpolated `FROM` tag, so an ARG-pinned image drifts un-updated (uv
-silently lagged 0.7 → 0.11 this way). With literal tags, Dependabot refreshes
-the digest within the pinned tag automatically. Bumping the tag itself (e.g.
-uv `0.11` → `0.12`, or the Ubuntu LTS line) is a deliberate manual change —
-see the ignore rules in `.github/dependabot.yml`. To refresh a digest manually:
+Pin each base image at the top of the `Dockerfile` by a literal tag plus a digest. Dependabot can't read an `ARG` in a `FROM` line, so an image pinned that way gets no updates. Dependabot refreshes the digest, and a person changes the tag (see the ignore rules in `.github/dependabot.yml`). To refresh a digest by hand, put the tag from the `Dockerfile` in place of `<tag>`:
 
 ```bash
-# ubuntu:24.04 digest
+# ubuntu:<tag> digest
 curl -sI \
   -H "Authorization: Bearer $(curl -sL 'https://auth.docker.io/token?service=registry.docker.io&scope=repository:library/ubuntu:pull' | jq -r .token)" \
   -H 'Accept: application/vnd.oci.image.index.v1+json' \
-  'https://registry-1.docker.io/v2/library/ubuntu/manifests/24.04' | grep -i digest
+  'https://registry-1.docker.io/v2/library/ubuntu/manifests/<tag>' | grep -i digest
 
 # ghcr.io/astral-sh/uv:<tag> digest
 curl -sI \
   -H "Authorization: Bearer $(curl -sL 'https://ghcr.io/token?scope=repository:astral-sh/uv:pull&service=ghcr.io' | jq -r .token)" \
   -H 'Accept: application/vnd.oci.image.index.v1+json' \
-  'https://ghcr.io/v2/astral-sh/uv/manifests/0.11' | grep -i docker-content-digest
+  'https://ghcr.io/v2/astral-sh/uv/manifests/<tag>' | grep -i docker-content-digest
 ```
 
 ## Safety constraints for this folder
