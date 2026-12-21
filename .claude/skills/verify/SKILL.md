@@ -11,7 +11,7 @@ Run every command from `plugin/` unless it says otherwise. Start with `npm ci`, 
 
 | Changed path | Run |
 | --- | --- |
-| `container/` | `cd ../container && docker compose build`, then `npm run test:integration`, then `docker compose exec sandbox verify.sh` |
+| `container/` | `cd ../container && docker compose build`, then `npm run test:integration` (it runs `verify.sh` in the container) |
 | `plugin/src/` | `npm run build`, then `npm run test:e2e:headless` and `npm run test:e2e:bridge:headless` |
 | `workspace/` | `npm run test:integration -- hooks statusline` |
 
