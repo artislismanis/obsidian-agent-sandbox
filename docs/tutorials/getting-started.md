@@ -104,8 +104,16 @@ On Windows, use the WSL rows for Docker Desktop and Rancher Desktop too. To see 
 
 - **`0.0.0.0` opens MCP to your LAN.** The auth token is then the only guard.
 - In mirrored mode, a LAN address lets other machines on your LAN reach MCP too.
-- The WSL address can change when Windows restarts. If MCP stops working, run **Sandbox: Restart Container**. Then look the address up again and update the setting.
+- The WSL address can change when Windows restarts. If MCP stops working, run **Sandbox: Restart Container**. Then open a new terminal, look up the address, update the setting and run `claude`.
 - If the address is right but calls time out, check the firewall on your host. It must let the container in on the MCP port, `28080` by default.
+
+### Restart Claude Code
+
+Claude Code loads the MCP tools when it starts. If you changed the bind address, the session from step 6 does not have them. In the first terminal, type `/exit`. Then start Claude Code again:
+
+```bash
+claude
+```
 
 ### Search the vault
 
