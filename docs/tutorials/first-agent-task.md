@@ -57,9 +57,9 @@ Check the file appeared. Obsidian also shows a debounced, rate-limited Notice su
 
 So far Claude hasn't been able to touch the original `notes/raft.md` or `notes/paxos.md`: they're read-only at the filesystem level outside `$OAS_VAULT_WRITE_DIR`. To allow edits there with your approval:
 
-**Settings → Agent Sandbox → MCP → Escalations → Write (reviewed)** → on. Restart the MCP server (prompt appears).
+**Settings → Agent Sandbox → MCP → Escalations → Vault-wide writes** → pick **Reviewed**. **Enable MCP server** must be on too. The plugin restarts the MCP server when you change this dropdown.
 
-Now in Claude:
+Then [restart Claude Code](getting-started.md#restart-claude-code), so that it loads the new tools. Now ask Claude:
 
 > Add a "Related" section to notes/raft.md linking to notes/paxos.md.
 
@@ -88,8 +88,8 @@ The folder `workspace/.claude/prompts/` holds examples to copy. To add your own,
 ## Troubleshooting
 
 - **Claude doesn't see vault files**: check the status bar shows `▶ Running` and the container logs (`docker compose logs sandbox`) show ttyd listening. Try **Sandbox: Container Status**.
-- **MCP tools don't work from Claude**: MCP must be on (MCP tab → MCP enabled), and the Claude Code config inside the container needs the MCP server configured. Check `workspace/.mcp.json`. To let the container in, [set the MCP bind address](getting-started.md#set-the-mcp-bind-address) and [restart Claude Code](getting-started.md#restart-claude-code).
-- **Review modal doesn't appear**: `writeReviewed` tier must be on. Restart the MCP server after toggling.
+- **MCP tools don't work from Claude**: MCP must be on (MCP tab → **Enable MCP server**), and the Claude Code config inside the container needs the MCP server configured. Check `workspace/.mcp.json`. To let the container in, [set the MCP bind address](getting-started.md#set-the-mcp-bind-address) and [restart Claude Code](getting-started.md#restart-claude-code).
+- **Review modal doesn't appear**: on the MCP tab, check that **Vault-wide writes** says **Reviewed**. If you changed it while Claude Code was open, [restart Claude Code](getting-started.md#restart-claude-code).
 
 ## What's next?
 
