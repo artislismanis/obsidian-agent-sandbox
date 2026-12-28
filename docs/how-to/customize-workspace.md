@@ -28,7 +28,9 @@ Explain what Claude should do and which tools to chain.
 
 Restart Claude (or the whole container) to pick up new skills.
 
-## `.claude/prompts/`: Analyse-in-Sandbox templates
+## `.oas/prompts/`: Analyse-in-Sandbox templates
+
+The menu reads from `<vault>/.oas/prompts/` only, so these files are not part of `workspace/` or its git history. See [commands](../reference/commands.md#context-menu-action).
 
 Populated via `Right-click a note → Analyse in Sandbox → <template-name>`. Each template is:
 
@@ -40,7 +42,7 @@ Prompt body with the @{{file}} placeholder.
 
 The first non-empty line before `---` is the menu label. The body is passed to `claude` as its initial argument, with `{{file}}` replaced by the clicked note's path.
 
-Shipped: `summarize`, `extract-todos`, `critique`, `explain`. Add your own; no restart needed. They're cached with a 30s background refresh, so new templates appear on the next right-click after that window.
+The folder `workspace/.claude/prompts/` holds examples to copy: `summarize`, `extract-todos`, `critique` and `explain`. Add your own to `<vault>/.oas/prompts/` with no restart. On a right-click, the plugin lists the templates it read last time. It also rereads the folder, at most once in 30 seconds. To see a new one, wait 30 seconds, right-click, close the menu and right-click again.
 
 ## `.claude/hooks/`: Claude Code lifecycle hooks
 

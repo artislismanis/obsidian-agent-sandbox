@@ -69,13 +69,21 @@ The review modal is the human-in-the-loop gate. Every reviewed-tier write flows 
 
 ## Task 4: analyse from context menu
 
-Right-click `notes/raft.md` in Obsidian's file explorer → **Analyse in Sandbox** → **Summarize**.
+The menu reads templates from `<vault>/.oas/prompts/` only. Copy the examples there first. Run this from the repo root, with the path of your vault:
 
-A new terminal tab opens, Claude starts with the templated prompt injected:
+```bash
+vault="/path/to/your/vault"
+mkdir -p "$vault/.oas/prompts"
+cp workspace/.claude/prompts/*.md "$vault/.oas/prompts/"
+```
 
-> Please summarize @notes/raft.md in 3–5 concise bullet points…
+Right-click `notes/raft.md` in the Obsidian file explorer, then press `Esc`. The first right-click after a copy can show the old list. Right-click again → **Analyse in Sandbox** → **Summarise**. If you only see **Custom prompt…**, wait 30 seconds and repeat.
 
-Templates live in `workspace/.claude/prompts/`. Shipped: `summarize`, `extract-todos`, `critique`, `explain`. Add your own: each `.md` file becomes a menu entry.
+A new terminal tab opens and Claude starts with the prompt from the template:
+
+> Please summarise @notes/raft.md in 3–5 concise bullet points…
+
+The folder `workspace/.claude/prompts/` holds examples to copy. To add your own, see [prompt templates](../how-to/customize-workspace.md#oasprompts-analyse-in-sandbox-templates).
 
 ## Troubleshooting
 
