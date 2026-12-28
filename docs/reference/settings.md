@@ -56,7 +56,7 @@ UI labels in the table below match exactly what the plugin renders, so a setting
 |---|---|---|
 | Enable MCP server | on | Starts the HTTP server. The always-on tiers (`read`, `writeScoped`, `agent`) become available once the server is running. They are not individually toggleable. |
 | MCP port | `28080` | Host port for the MCP HTTP endpoint. *(requires restart)* |
-| MCP bind address | `127.0.0.1` | IP the MCP HTTP server binds to. Default is host-only. Set it to the docker bridge gateway (e.g. `172.17.0.1`) or `0.0.0.0` to let the sandbox container reach MCP via `host.docker.internal`. `0.0.0.0` exposes MCP to your LAN; bearer-token auth is the only line of defence. *(requires MCP restart)* |
+| MCP bind address | `127.0.0.1` | IP the MCP HTTP server binds to. On most setups the default hides MCP from the sandbox container. To let it in, set the [address for your setup](../tutorials/getting-started.md#set-the-mcp-bind-address). `0.0.0.0` works too but exposes MCP to your LAN. Bearer-token auth is then the only line of defence. *(requires MCP restart)* |
 | Auth token | auto-generated | Regenerable via button. Passed to the container as `OAS_MCP_TOKEN`. *(requires restart)* |
 | Vault-wide writes | `Scoped only` | Dropdown: `Scoped only` (confined to the write directory), `Reviewed` (writeReviewed tier; diff modal per change), or `Full` (writeVault tier; no review). Mutually exclusive. |
 | Escalation tiers | all off | Toggles for `navigate`, `manage`, `extensions`. See `explanation/security-model.md`. |
