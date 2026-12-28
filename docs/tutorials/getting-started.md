@@ -80,7 +80,36 @@ Claude should use its filesystem tools (via the sandboxed container) to respond.
 
 ## 7. Try the MCP integration
 
-The plugin ships an MCP server at `localhost:28080` that Claude Code can call. Ask Claude:
+The plugin runs an MCP server on your host, on port `28080`. Claude Code calls it from the container.
+
+### Set the MCP bind address
+
+The default, `127.0.0.1`, keeps the server hidden from the container on most setups. Open a second sandbox terminal, as in step 5. Look up the address of your host there:
+
+```bash
+getent hosts host.docker.internal
+```
+
+Find your setup in the table. Put its bind address in **Settings → Agent Sandbox → MCP → MCP bind address**. The MCP server restarts on its own.
+
+| Setup | MCP bind address | What the address is |
+|---|---|---|
+| Windows, WSL in NAT mode (the default) | The address `getent` printed | The Windows `vEthernet (WSL)` adapter |
+| Windows, WSL in mirrored mode | The address `getent` printed | A Windows network adapter, often your LAN address |
+| Linux, Docker Engine | The address `getent` printed, often `172.17.0.1` | The Docker bridge gateway |
+| macOS or Linux, Docker Desktop | `127.0.0.1` | The host itself. Docker Desktop passes the calls on |
+| Any, as a last resort | `0.0.0.0` | Every network adapter on the host |
+
+On Windows, use the WSL rows for Docker Desktop and Rancher Desktop too. To see your WSL mode, run `wslinfo --networking-mode` in your WSL distro.
+
+- **`0.0.0.0` opens MCP to your LAN.** The auth token is then the only guard.
+- In mirrored mode, a LAN address lets other machines on your LAN reach MCP too.
+- The WSL address can change when Windows restarts. If MCP stops working, run **Sandbox: Restart Container**. Then look the address up again and update the setting.
+- If the address is right but calls time out, check the firewall on your host. It must let the container in on the MCP port, `28080` by default.
+
+### Search the vault
+
+Ask Claude:
 
 > Search my vault for notes about "project planning".
 

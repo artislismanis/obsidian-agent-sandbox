@@ -52,7 +52,7 @@ The read-only vault + rw write-dir is the core security invariant: the agent can
 
 `ttydBindAddress` can be set to `0.0.0.0` for LAN access (warning surfaced).
 
-The MCP HTTP server runs **on the host** inside the Obsidian plugin. It is not a port published by the container. The container reaches it via `host.docker.internal`, which is wired to the host gateway by `docker-compose.yml`'s `extra_hosts`. Default `mcpBindAddress=127.0.0.1` keeps MCP host-only; set it to the docker bridge gateway IP (or `0.0.0.0`) to let the container reach it. The container's outbound firewall pinholes the MCP port to `host.docker.internal`, see `explanation/security-model.md`.
+The MCP HTTP server runs **on the host** inside the Obsidian plugin. It is not a port published by the container. The container reaches it via `host.docker.internal`, which is wired to the host gateway by `docker-compose.yml`'s `extra_hosts`. On Windows the plugin points that name at a Windows adapter instead. On most setups the default `mcpBindAddress=127.0.0.1` hides MCP from the container. To let it in, set the [address for your setup](../tutorials/getting-started.md#set-the-mcp-bind-address). The container's outbound firewall pinholes the MCP port to `host.docker.internal`, see `explanation/security-model.md`.
 
 ## Environment variables
 

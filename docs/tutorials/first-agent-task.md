@@ -88,7 +88,7 @@ The folder `workspace/.claude/prompts/` holds examples to copy. To add your own,
 ## Troubleshooting
 
 - **Claude doesn't see vault files**: check the status bar shows `▶ Running` and the container logs (`docker compose logs sandbox`) show ttyd listening. Try **Sandbox: Container Status**.
-- **MCP tools don't work from Claude**: MCP must be on (MCP tab → MCP enabled), and the Claude Code config inside the container needs the MCP server configured. Check `workspace/.mcp.json`.
+- **MCP tools don't work from Claude**: MCP must be on (MCP tab → MCP enabled), and the Claude Code config inside the container needs the MCP server configured. Check `workspace/.mcp.json`. The container must also be able to reach the server: see [Set the MCP bind address](getting-started.md#set-the-mcp-bind-address).
 - **Review modal doesn't appear**: `writeReviewed` tier must be on. Restart the MCP server after toggling.
 
 ## What's next?
